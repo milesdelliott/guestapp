@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #F7F6F2;
+  --ink: #0A0A0A;
+  --border-w: 3px;
+  --error: #C8001A;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Mono', monospace;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+/* App layout */
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+  min-height: 100dvh;
+}
+
+.app__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: var(--border-w) solid var(--ink);
+  margin-bottom: 32px;
+}
+
+.app__title {
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.app__refresh {
+  background: transparent;
+  border: var(--border-w) solid var(--ink);
+  color: var(--ink);
+  width: 44px;
+  height: 44px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-family: 'IBM Plex Mono', monospace;
+  transition: background 0.08s, color 0.08s;
+}
+
+.app__refresh:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.app__error {
+  border: var(--border-w) solid var(--error);
+  padding: 10px 14px;
+  margin-bottom: 24px;
+  color: var(--error);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.app__loading {
+  padding: 48px 0;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #888;
+  text-align: center;
+}
+
+/* Light grid */
+.light-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: var(--border-w) solid var(--ink);
+  border-left: var(--border-w) solid var(--ink);
+}
+
+/* Light button */
+.light-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  border-right: var(--border-w) solid var(--ink);
+  border-bottom: var(--border-w) solid var(--ink);
+  background: var(--bg);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  font-family: 'IBM Plex Mono', monospace;
+  min-height: 130px;
+  transition: background 0.05s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.light-btn:active {
+  opacity: 0.75;
+}
+
+.light-btn--on {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.light-btn--unavailable {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.light-btn:disabled {
+  pointer-events: none;
+}
+
+.light-btn__label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.light-btn__footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.light-btn__indicator {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.light-btn__status {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  opacity: 0.5;
+}
