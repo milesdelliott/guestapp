@@ -21,6 +21,8 @@ export type LightConfig = {
    * Defaults to 'toggle' if omitted.
    */
   action?: LightAction;
+  /** Room/area label used for tab-based filtering. Omit to show only on "All". */
+  area?: string;
 } & ServiceData
 
 /**
@@ -34,23 +36,27 @@ export const LIGHTS: LightConfig[] = [
     label: 'Sunroom',
     entityId: 'switch.sunroom_lamp',
     action: 'toggle',
+    area: 'Sunroom',
   },
   {
     id: 'barcart',
     label: 'Bar Cart',
     entityId: 'switch.bar_lamp',
     action: 'toggle',
+    area: 'Living Room',
   },
   {
     id: 'couchtable',
     label: 'Couch Table',
     entityId: 'light.couch_lampx',
     action: 'toggle',
+    area: 'Living Room',
   },
   {
     id: 'orblight',
     label: 'Orb Light',
     entityId: 'light.color_light',
     action: 'toggle',
+    area: 'Living Room',
   },
 ];

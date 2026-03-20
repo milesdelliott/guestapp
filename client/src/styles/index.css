@@ -91,6 +91,47 @@ body {
   text-align: center;
 }
 
+/* Tabs */
+.tabs {
+  display: flex;
+  border-top: var(--border-w) solid var(--ink);
+  border-left: var(--border-w) solid var(--ink);
+  margin-bottom: 32px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs__tab {
+  flex: 1;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  border-right: var(--border-w) solid var(--ink);
+  border-bottom: var(--border-w) solid var(--ink);
+  color: var(--ink);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.05s, color 0.05s;
+}
+
+.tabs__tab:hover:not(.tabs__tab--active) {
+  background: rgba(10, 10, 10, 0.07);
+}
+
+.tabs__tab--active {
+  background: var(--ink);
+  color: var(--bg);
+}
+
 /* Light grid */
 .light-grid {
   display: grid;
