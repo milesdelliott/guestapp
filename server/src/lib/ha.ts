@@ -18,6 +18,12 @@ export interface HaState {
   attributes: Record<string, unknown>;
 }
 
+export interface ServiceData {
+  brightness?: number;
+  rgb_color?: [number, number, number];
+  color_temp_kelvin?: number;
+}
+
 export async function getState(entityId: string): Promise<HaState> {
   const res = await fetch(`${HA_BASE}/api/states/${entityId}`, {
     headers: haHeaders(),
@@ -31,12 +37,13 @@ export async function getState(entityId: string): Promise<HaState> {
 export async function callService(
   service: 'toggle' | 'turn_on' | 'turn_off',
   entityId: string,
+  serviceData?: ServiceData,
 ): Promise<void> {
   const domain = entityId.split('.')[0];
   const res = await fetch(`${HA_BASE}/api/services/${domain}/${service}`, {
     method: 'POST',
     headers: haHeaders(),
-    body: JSON.stringify({ entity_id: entityId }),
+    body: JSON.stringify({ entity_id: entityId, ...serviceData }),
   });
   if (!res.ok) {
     throw new Error(`HA callService(${service}) failed: ${res.status} ${res.statusText}`);

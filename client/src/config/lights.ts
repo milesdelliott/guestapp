@@ -1,6 +1,15 @@
 export type LightAction = 'toggle' | 'turn_on' | 'turn_off';
 
-export interface LightConfig {
+export interface ServiceData {
+  /** Brightness level 0–255. Only used with action: 'turn_on'. */
+  brightness?: number;
+  /** RGB color tuple. Only used with action: 'turn_on'. */
+  rgb_color?: [number, number, number];
+  /** Color temperature in Kelvin (e.g. 2700 warm, 6500 cool). Only used with action: 'turn_on'. */
+  color_temp_kelvin?: number;
+}
+
+export type LightConfig = {
   /** Unique key used as React key and button identifier */
   id: string;
   /** Display label shown on the button */
@@ -12,7 +21,7 @@ export interface LightConfig {
    * Defaults to 'toggle' if omitted.
    */
   action?: LightAction;
-}
+} & ServiceData
 
 /**
  * Edit this array to configure your light buttons.

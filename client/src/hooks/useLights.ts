@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { LIGHTS, type LightAction } from '../config/lights';
+import { LIGHTS, type LightAction, type ServiceData } from '../config/lights';
 import type { LightsMap } from '../types/lights';
 
 export function useLights() {
@@ -41,7 +41,7 @@ export function useLights() {
   }, [fetchAll]);
 
   const control = useCallback(
-    async (entityId: string, action: LightAction) => {
+    async (entityId: string, action: LightAction, serviceData?: ServiceData) => {
       // Optimistic update — HA processes service calls async, so getState
       // immediately after callService still returns the old state.
       setStates((prev) => {
@@ -57,7 +57,7 @@ export function useLights() {
         const res = await fetch('/api/lights/control', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ entityId, action }),
+          body: JSON.stringify({ entityId, action, ...serviceData }),
         });
         if (!res.ok) throw new Error(`${res.status}`);
       } catch {

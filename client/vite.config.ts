@@ -12,9 +12,9 @@ export default defineConfig({
         enabled: false,
       },
       manifest: {
-        name: 'Guest Lights',
-        short_name: 'Lights',
-        description: 'Control lights via Home Assistant',
+        name: 'Control Elliott Home',
+        short_name: 'Elliott',
+        description: 'Controls for Elliott Home',
         theme_color: '#0f0f1a',
         background_color: '#0f0f1a',
         display: 'standalone',

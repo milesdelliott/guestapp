@@ -4,13 +4,14 @@ import type { LightState } from '../types/lights';
 interface Props {
   light: LightConfig;
   state: LightState | undefined;
-  onPress: (entityId: string, action: LightAction) => void;
+  onPress: (entityId: string, action: LightAction, serviceData?: { brightness?: number; rgb_color?: [number, number, number]; color_temp_kelvin?: number }) => void;
 }
 
 export function LightButton({ light, state, onPress }: Props) {
   const isOn = state?.state === 'on';
   const isUnavailable = !state || state.state === 'unavailable';
   const action = light.action ?? 'toggle';
+  const { brightness, rgb_color, color_temp_kelvin } = light;
 
   return (
     <button
@@ -21,7 +22,7 @@ export function LightButton({ light, state, onPress }: Props) {
       ]
         .filter(Boolean)
         .join(' ')}
-      onClick={() => onPress(light.entityId, action)}
+      onClick={() => onPress(light.entityId, action, { brightness, rgb_color, color_temp_kelvin })}
       disabled={isUnavailable}
       aria-label={`${light.label}: ${state?.state ?? 'unknown'}`}
       aria-pressed={isOn}

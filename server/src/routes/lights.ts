@@ -12,6 +12,9 @@ const controlSchema = z.object({
     .min(1)
     .regex(/^(light|switch)\./, 'entityId must be a light or switch entity (e.g. light.bedroom_main, switch.sunroom_lamp)'),
   action: z.enum(['toggle', 'turn_on', 'turn_off']),
+  brightness: z.number().int().min(0).max(255).optional(),
+  rgb_color: z.tuple([z.number(), z.number(), z.number()]).optional(),
+  color_temp_kelvin: z.number().int().positive().optional(),
 });
 
 /**
@@ -35,9 +38,10 @@ router.get('/:entityId{.+}', async (c) => {
  * Body: { entityId: "light.x", action: "toggle" | "turn_on" | "turn_off" }
  */
 router.post('/control', zValidator('json', controlSchema), async (c) => {
-  const { entityId, action } = c.req.valid('json');
+  const { entityId, action, brightness, rgb_color, color_temp_kelvin } = c.req.valid('json');
+  const serviceData = { brightness, rgb_color, color_temp_kelvin };
   try {
-    await callService(action, entityId);
+    await callService(action, entityId, serviceData);
     const newState = await getState(entityId);
     return c.json({ entityId: newState.entity_id, state: newState.state });
   } catch (err) {
