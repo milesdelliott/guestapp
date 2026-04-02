@@ -59,4 +59,19 @@ export const LIGHTS: LightConfig[] = [
     action: 'toggle',
     area: 'Living Room',
   },
+  {
+    id: 'nursery_floor_lamp',
+    label: 'Floor Lamp',
+    entityId: 'light.nursery_floor_lamp',
+    action: 'toggle',
+    area: 'Nursery',
+    rgb_color: [255, 0, 0],
+  },
+  {
+    id: 'nursery_dresser_lamp',
+    label: 'Dresser Lamp',
+    entityId: 'switch.nursery_dresser_lamp',
+    action: 'toggle',
+    area: 'Nursery',
+  },
 ];
